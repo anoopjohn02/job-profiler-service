@@ -1,0 +1,35 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.12.xsd">
+
+    <!-- Create company links table -->
+    <changeSet id="04-create-company-links-table" author="anoop">
+        <createTable tableName="company_links" schemaName="main_db">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_company_links"/>
+            </column>
+            <column name="company_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="website" type="text"/>
+            <column name="facebook" type="text"/>
+            <column name="linkedin" type="text"/>
+            <column name="twitter" type="text"/>
+            <column name="instagram" type="text"/>
+            <column name="career_url" type="text"/>
+            <column name="jobs_api" type="text"/>
+        </createTable>
+        <addForeignKeyConstraint
+                baseColumnNames="company_id"
+                baseTableName="company_links"
+                baseTableSchemaName="main_db"
+                constraintName="fk_company_link_id"
+                referencedColumnNames="id"
+                referencedTableName="company"
+                referencedTableSchemaName="main_db"
+                onUpdate="CASCADE"
+                onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>

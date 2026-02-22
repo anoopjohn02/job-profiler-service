@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <script th:inline="javascript">
+        window.__ENV__ = {
+            API_KC_URL: /*[[${@environment.getProperty('ui.kc.base-url')}]]*/,
+            API_AI_URL: /*[[${@environment.getProperty('ui.ai.base-url')}]]*/
+        };
+    </script>
+    <meta charset="UTF-8">
+    <title>Job - AI Assistant</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="text/javascript" src="/js/auth-lite.js"></script>
+    <script type="text/javascript" src="/js/profile.js"></script>
+</head>
+<body>
+<section class="msger">
+    <header class="msger-header">
+        <div class="msger-header-title"><span>AI Job Assistant - Profile</span></div>
+        <div>
+            <span id="user"></span>
+            <button class="btn btn-primary" onclick="AuthLite.logout()">Logout</button>
+        </div>
+    </header>
+    <main class="msger-chat">
+        <form id="profileForm" onsubmit="return false;">
+            <div class="form-group">
+                <h1>Default Resume</h1>
+                <label class="form-label" for="resume">Copy and paste your resume in below text area</label>
+                <textarea id="resume" class="form-input" rows="20"></textarea>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary" onclick="profileModal.handleSubmit()">Save</button>
+            </div>
+        </form>
+    </main>
+</section>
+</body>
+</html>

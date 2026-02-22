@@ -1,0 +1,59 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.12.xsd">
+
+    <!-- Create company jobs table -->
+    <changeSet id="05-create-company-jobs-table" author="anoop">
+        <createTable tableName="company_jobs" schemaName="main_db">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_company_jobs"/>
+            </column>
+            <column name="user_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="company_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="job_title" type="text"/>
+            <column name="job_url" type="text"/>
+            <column name="job_description" type="text"/>
+            <column name="status" type="VARCHAR(200)" defaultValue="PENDING">
+                <constraints nullable="false" />
+            </column>
+            <column name="relocation" type="boolean" defaultValue="false"/>
+            <column name="public" type="boolean" defaultValue="false"/>
+            <column name="match_percent" type="INT"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="modified_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint
+                baseColumnNames="user_id"
+                baseTableName="company_jobs"
+                baseTableSchemaName="main_db"
+                constraintName="fk_job_user_id"
+                referencedColumnNames="user_id"
+                referencedTableName="user_profile"
+                referencedTableSchemaName="main_db"
+                onDelete="CASCADE"/>
+        <addForeignKeyConstraint
+                baseColumnNames="company_id"
+                baseTableName="company_jobs"
+                baseTableSchemaName="main_db"
+                constraintName="fk_company_job_id"
+                referencedColumnNames="id"
+                referencedTableName="company"
+                referencedTableSchemaName="main_db"
+                onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,45 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.12.xsd">
+
+    <!-- Create company resume analysis table -->
+    <changeSet id="06-create-jobs-resume-analysis-revision-table" author="anoop">
+        <createTable tableName="resume_analysis_revisions" schemaName="main_db">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_resume_analysis_revisions"/>
+            </column>
+            <column name="user_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="job_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="resume" type="text"/>
+            <column name="job_description" type="text"/>
+            <column name="ai_analysis_report" type="text"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint
+                baseColumnNames="user_id"
+                baseTableName="resume_analysis_revisions"
+                baseTableSchemaName="main_db"
+                constraintName="fk_resume_analysis_revisions_user_id"
+                referencedColumnNames="user_id"
+                referencedTableName="user_profile"
+                referencedTableSchemaName="main_db"
+                onDelete="CASCADE"/>
+        <addForeignKeyConstraint
+                baseColumnNames="job_id"
+                baseTableName="resume_analysis_revisions"
+                baseTableSchemaName="main_db"
+                constraintName="fk_resume_analysis_revisions_job_id"
+                referencedColumnNames="id"
+                referencedTableName="company_jobs"
+                referencedTableSchemaName="main_db"
+                onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,93 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" version="29.3.8">
+  <diagram name="Microservices Architecture" id="architecture">
+    <mxGraphModel dx="909" dy="398" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E1F5FF;strokeColor=#000000;" value="User" vertex="1">
+          <mxGeometry height="80" width="40" x="640" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="apigateway" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBCC;strokeColor=#000000;fontStyle=1;fontSize=14;" value="API Gateway" vertex="1">
+          <mxGeometry height="60" width="160" x="580" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="servicediscovery" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F3FF;strokeColor=#000000;fontStyle=1;fontSize=14;" value="Service Discovery" vertex="1">
+          <mxGeometry height="60" width="160" x="580" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="keycloak" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6E6;strokeColor=#000000;fontStyle=1;fontSize=14;" value="Keycloak IAM&lt;br&gt;(JWT Token Management)" vertex="1">
+          <mxGeometry height="80" width="200" x="570" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="n9n-GYAvKmEHFqoab52a-1" edge="1" parent="1" source="jobprofile_container" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="postgres" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jobprofile_container" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#D4EDDA;strokeColor=#28A745;fontStyle=1;fontSize=14;startSize=30;" value="Job Profile Service" vertex="1">
+          <mxGeometry height="360" width="280" x="80" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="springboot" parent="jobprofile_container" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C3E6CB;strokeColor=#000000;fontSize=12;" value="Spring Boot Base APIs" vertex="1">
+          <mxGeometry height="50" width="240" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mcpserver" parent="jobprofile_container" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C3E6CB;strokeColor=#000000;fontSize=12;" value="Spring-based MCP Server" vertex="1">
+          <mxGeometry height="50" width="240" x="20" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" parent="jobprofile_container" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C3E6CB;strokeColor=#000000;fontSize=12;" value="Integrated UI&lt;br&gt;(HTML, JS, CSS)" vertex="1">
+          <mxGeometry height="50" width="240" x="20" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_container" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#D4EDDA;strokeColor=#28A745;fontStyle=1;fontSize=14;startSize=30;" value="Job Agent Service" vertex="1">
+          <mxGeometry height="360" width="280" x="1030" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="springflux" parent="ai_container" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C3E6CB;strokeColor=#000000;fontSize=12;" value="Spring Flux Based APIs" vertex="1">
+          <mxGeometry height="50" width="240" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="langchain4j" parent="ai_container" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C3E6CB;strokeColor=#000000;fontSize=12;" value="LangChain4j" vertex="1">
+          <mxGeometry height="50" width="240" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="mcpclient" parent="ai_container" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C3E6CB;strokeColor=#000000;fontSize=12;" value="MCP Client" vertex="1">
+          <mxGeometry height="50" width="240" x="20" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#000000;fontStyle=1;fontSize=14;" value="Kafka&lt;br&gt;(Message Broker)" vertex="1">
+          <mxGeometry height="80" width="200" x="580" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="apigateway" value="HTTP Request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="apigateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="springboot" value="Route">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="apigateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="springflux" value="Route">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="jobprofile_container" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" target="keycloak" value="Secures with&lt;br&gt;Spring Security (JWT)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="ai_container" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" target="keycloak" value="Secures with&lt;br&gt;Spring Security (JWT)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="servicediscovery" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="jobprofile_container" value="Register/Discover">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="servicediscovery" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="ai_container" value="Register/Discover">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="ai_container" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;" target="kafka" value="Async Communication">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="kafka" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="jobprofile_container" value="Events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="mcpclient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;" target="mcpserver" value="MCP Protocol">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge11" edge="1" parent="1" source="langchain4j" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;" target="openai" value="API Calls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E2E3E5;strokeColor=#000000;fontSize=12;" value="Postgres DB" vertex="1">
+          <mxGeometry height="80" width="120" x="160" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="openai" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#F8D7DA;strokeColor=#000000;fontSize=12;" value="OpenAI LLM" vertex="1">
+          <mxGeometry height="80" width="160" x="1090" y="870" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <script th:inline="javascript">
+        window.__ENV__ = {
+            API_KC_URL: /*[[${@environment.getProperty('ui.kc.base-url')}]]*/,
+            API_AI_URL: /*[[${@environment.getProperty('ui.ai.base-url')}]]*/
+        };
+    </script>
+    <meta charset="UTF-8">
+    <title>Job - AI Assistant</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="text/javascript" src="/js/match.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <script type="text/javascript" src="/js/auth-lite.js"></script>
+</head>
+<body>
+<section class="msger">
+    <header class="msger-header">
+        <div class="msger-header-title"><span>AI Job Assistant - Match Profile</span></div>
+        <div>
+            <span id="user"></span>
+            <button class="btn btn-primary" onclick="AuthLite.logout()">Logout</button>
+        </div>
+    </header>
+    <main class="msger-chat">
+        <div class="job-container">
+            <header class="job-header">
+            </header>
+            <main class="jobs-container" id="jobs-container">
+                <div class="form-group">
+                    <label for="status">Status: </label>
+                    <select id="status">
+                        <option value="PENDING">Pending</option>
+                        <option value="APPLIED">Applied</option>
+                        <option value="INTERVIEW">Interview</option>
+                        <option value="REJECTED">Rejected</option>
+                        <option value="FAILED">Interview Failed</option>
+                        <option value="SELECTED">Selected</option>
+                        <option value="EXPIRED">Expired</option>
+                    </select>
+                    <div id="statusMessage" class="status-message"></div>
+                </div>
+
+            </main>
+        </div>
+
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" data-tab="tab1">Details</button>
+                <button class="tab" data-tab="tab4">Resume</button>
+                <button class="tab" data-tab="tab2">Analysis and Reports</button>
+                <button class="tab" data-tab="tab3">Q&A</button>
+            </div>
+            <div id="tab1" class="tab-content active">
+                <h2>Job Description</h2>
+                <div id="jd"></div>
+            </div>
+            <div id="tab4" class="tab-content">
+                <h2>Resume</h2>
+                <form id="profileForm" onsubmit="return false;">
+                    <div class="form-group">
+                        <label class="form-label" for="resume">Write the resume that match for the job description or <button id="importBtn">Import Default Resume</button></label>
+                        <textarea id="resume" class="form-input" rows="20"></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-primary" onclick="saveResume()">Save</button>
+                    </div>
+                    <div id="resumeSaveMessage" class="status-message"></div>
+                </form>
+            </div>
+            <div id="tab2" class="tab-content">
+                <h2>Analyse Resume</h2>
+                <p>Analyse your resume with AI against job description. </p>
+                <div id="tab2-header" class="tab-header"></div>
+                <span id="loading" class="sync-loading">Loading, please wait...</span>
+                <div id="output" class="sync-output"></div>
+                <div id="revisions"></div>
+            </div>
+            <div id="tab3" class="tab-content">
+                <div class="msg left-msg" style="align-items: flex-start">
+                    <div class="msg-img" style="background-image: url(/images/robot.jpg);"></div>
+                        <div class="msg-bubble">
+                            <div class="msg-info">
+                                <div class="msg-info-name">BOT</div>
+                                <div class="msg-info-time">00:00</div>
+                            </div>
+                        <div class="msg-text">
+                            Hi, I am your AI Assistant! Go ahead and send me your questions. 😄
+                        </div>
+                        <br>
+                    </div>
+                </div>
+                <br>
+                <div id="qa-revisions"></div>
+                <br>
+                <br>
+                <span id="qa-loading" class="sync-loading">Loading, please wait...</span>
+                <form class="msger-inputarea" id="msger-inputarea">
+                    <input type="text" class="msger-input" placeholder="Enter your question here..." id="msger-input">
+                    <button type="submit" class="msger-send-btn">Send</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</section>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <include file="db/changelog/changes/00-create-schema.xml"/>
+    <include file="db/changelog/changes/01-create-company-table.xml"/>
+    <include file="db/changelog/changes/02-create-user-profile-table.xml"/>
+    <include file="db/changelog/changes/03-create-user-company-favourite-table.xml"/>
+    <include file="db/changelog/changes/04-create-company-links-table.xml"/>
+    <include file="db/changelog/changes/05-create-company-jobs-table.xml"/>
+    <include file="db/changelog/changes/06-create-jobs-resume-analysis-revision-table.xml"/>
+    <include file="db/changelog/changes/07-create-jobs-user-profile-table.xml"/>
+    <include file="db/changelog/changes/08-create-jobs-qa-table.xml"/>
+    <include file="db/changelog/changes/09-create-jobs-qa-summary-table.xml"/>
+</databaseChangeLog>
