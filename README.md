@@ -1,2 +1,1 @@
-# smart-apply-service
-smart-apply-service
+# job-profile-service
