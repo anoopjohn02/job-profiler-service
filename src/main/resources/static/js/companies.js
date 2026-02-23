@@ -303,7 +303,7 @@ class CompanyListApp {
         }
 
         // always add paging & sorting
-        params.set("sort", "createdAt,asc");
+        params.set("sort", "createdAt,desc");
         params.set("page", this.page);
         params.set("size", this.size);
 
